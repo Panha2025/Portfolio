@@ -15,14 +15,12 @@ from xml.sax.saxutils import escape
 
 from PIL import Image as PILImage, ImageOps
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
+from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import (
-    Flowable,
     Image,
-    KeepTogether,
     PageBreak,
     Paragraph,
     SimpleDocTemplate,
@@ -37,7 +35,7 @@ OUTPUT = ROOT / "files" / "Minh_Ouddom_Panha_Portfolio.pdf"
 DATA = {
     "name": "Minh Ouddom Panha",
     "role": "Founder & Web Developer - Vendora",
-    "tagline": "ICT Student | Aspiring Software Engineer",
+    "tagline": "ICT Student | Aspiring Software Developer",
     "intro": "I'm interested in technology, software development, and entrepreneurship, and I enjoy building practical solutions for everyday needs. I founded Vendora, a Cambodian marketplace connecting buyers and sellers of new and second-hand products.",
     "interests": "Technology, software development, entrepreneurship, and practical solutions for everyday needs.",
     "vendora": "As the founder and web developer of Vendora, I work on building and improving our Cambodian online marketplace while connecting with local businesses and promoting the platform through events and partnerships.",
@@ -86,9 +84,7 @@ NAVY = colors.HexColor("#17324D")
 TEAL = colors.HexColor("#1F9AA5")
 CHARCOAL = colors.HexColor("#293642")
 MUTED = colors.HexColor("#657482")
-PALE = colors.HexColor("#E7F1F4")
 RULE = colors.HexColor("#D8E1E8")
-WHITE = colors.white
 PAGE_W, PAGE_H = A4
 LEFT = RIGHT = 17 * mm
 TOP = 21 * mm
@@ -141,12 +137,6 @@ def cropped_image(path: str, width: float, height: float, tempdir: Path, center=
         output = tempdir / (source.stem.replace(" ", "_") + f"_{round(width)}x{round(height)}.jpg")
         image.save(output, format="JPEG", quality=94, optimize=True)
     return Image(str(output), width=width, height=height)
-
-
-def contained_image(path: str, max_width: float, max_height: float) -> Image:
-    image = Image(str(ROOT / path), width=max_width, height=max_height)
-    image._restrictSize(max_width, max_height)
-    return image
 
 
 def project_cell(project):

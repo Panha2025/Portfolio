@@ -1,39 +1,40 @@
 # Minh Ouddom Panha — Portfolio
 
-A responsive, single-page portfolio for Minh Ouddom Panha, an ICT student, aspiring software engineer, and founder of Vendora. The site uses the existing HTML, Tailwind CSS CDN, JavaScript, Font Awesome, and Devicon setup.
+A responsive, single-page portfolio introducing Minh Ouddom Panha, an ICT student, aspiring software developer, and founder and web developer of Vendora.
 
 ## Features
 
 - Responsive navigation with a mobile menu and smooth section anchors
 - Light and dark themes
-- Hero introduction and circular professional portrait
-- Vendora founder section with a three-photo booth gallery
-- Six featured projects with responsive preview cards and external links
-- Competition, internship, and volunteer experience sections
-- Contact details, CV download, and an email-client form fallback
+- Skills, six project cards, Vendora founder profile, professional experience, volunteering, competitions, and contact details
+- Direct download of a portfolio PDF
+- Contact form that opens a prefilled email in the visitor's email application; the static site does not send or store messages
 
-## Sections
+## Technology
 
-- Home
-- Founder of Vendora
-- Skills
-- Projects
-- Experience / Internship
-- Competitions
-- Volunteer Work
-- Contact
+The website is built with HTML, Tailwind CSS via CDN, and browser JavaScript. It uses Font Awesome and Devicon for icons. A Python script creates the downloadable PDF with ReportLab and Pillow.
 
-## Featured Projects
+## Run locally
 
-1. Vendora — Cambodian Online Marketplace
-2. Student Management System
-3. MyPlanner — Smart Schedule & Task Manager
-4. Bank Management System
-5. AI-Sign Language Translator
-6. Movie-ChatBOT
+Open `index.html` with VS Code Live Server. The included workspace setting uses the project root on port `5501`:
 
-## Local Preview
+<http://127.0.0.1:5501/index.html>
 
-Open `index.html` with VS Code Live Server. This workspace configures the server on port `5501` and uses the workspace folder as its root. The local URL is `http://127.0.0.1:5501/index.html`.
+No build step is required for the website. To regenerate the PDF after updating its source content or photos, install the Python dependencies and run the generator:
 
-The published portfolio is available at <https://panha2025.github.io/Portfolio/>. The contact form prepares a message in the visitor's email application; the static site does not send email directly.
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r scripts/requirements-pdf.txt
+python3 scripts/generate_portfolio_pdf.py
+```
+
+The generated file is `files/Minh_Ouddom_Panha_Portfolio.pdf`. Keep the `DATA` content in `scripts/generate_portfolio_pdf.py` aligned with `index.html` when editing the portfolio.
+
+## Live site
+
+<https://panha2025.github.io/Portfolio/>
+
+## Repository
+
+<https://github.com/Panha2025/Portfolio>

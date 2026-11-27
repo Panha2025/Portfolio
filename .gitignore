@@ -1,0 +1,14 @@
+# Local operating system and editor files
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+
+# Python PDF generator artifacts
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local environment files (keep example templates trackable)
+.env
+.env.*
+!.env.example
