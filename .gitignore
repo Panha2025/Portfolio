@@ -12,3 +12,9 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Vite and frontend test output
+node_modules/
+dist/
+coverage/
+npm-debug.log*
