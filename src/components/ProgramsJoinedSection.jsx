@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 
 export function ProgramsJoinedSection() {
   return (
-    <section id="programs-joined" className="bg-white px-6 py-16 md:px-10 dark:bg-slate-950">
+    <section id="programs-joined" className="mt-16">
       <Reveal as="h2" type="heading" className="kinetic-heading mb-10 text-center text-3xl font-bold"><KineticText heading>Programs Joined</KineticText></Reveal>
       <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2">
         {assets.programsJoined.map((program, index) => (

@@ -1,5 +1,6 @@
 import { assets, internship, volunteering } from "../data/portfolio";
 import { KineticText } from "./KineticText";
+import { ProgramsJoinedSection } from "./ProgramsJoinedSection";
 import { Reveal } from "./Reveal";
 
 export function ExperienceSection() {
@@ -13,6 +14,7 @@ export function ExperienceSection() {
           <div className="p-8"><p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">Internship</p><h3 className="mb-3 text-2xl font-semibold">{internship.role}</h3><p className="text-gray-600 dark:text-slate-300">{internship.description}</p></div>
         </Reveal>
       </div>
+      <ProgramsJoinedSection />
       <div className="mt-16">
         <h3 className="mb-10 text-center text-3xl font-bold">Volunteer Work</h3>
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 xl:grid-cols-3">

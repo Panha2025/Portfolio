@@ -37,7 +37,10 @@ describe("portfolio content and interactions", () => {
     expect(within(cards[1]).getByRole("heading", { name: "Diplomacy Club of AUPP" })).toBeInTheDocument();
     expect(within(cards[1]).getByText("Joined the club to explore diplomacy and international relations.")).toBeInTheDocument();
     expect(within(cards[1]).getByRole("img")).toHaveAttribute("src", assets.programsJoined[1].image);
-    expect(document.getElementById("programs-joined").compareDocumentPosition(document.getElementById("contact")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const experience = document.getElementById("experience");
+    const volunteerHeading = screen.getByRole("heading", { name: "Volunteer Work" });
+    expect(experience.contains(programs)).toBe(true);
+    expect(programs.compareDocumentPosition(volunteerHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("keeps navigation destinations aligned with the page sections", () => {
