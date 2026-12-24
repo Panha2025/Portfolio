@@ -3,7 +3,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 import { ContactSection } from "./components/ContactSection";
-import { projects, skillGroups } from "./data/portfolio";
+import { assets, projects, skillGroups } from "./data/portfolio";
 
 afterEach(() => {
   cleanup();
@@ -20,9 +20,24 @@ describe("portfolio content and interactions", () => {
       "Programming Languages", "Frameworks & Libraries", "Databases", "Tools & Platforms",
     ]);
     expect(screen.getByText("Teachable Machine")).toBeInTheDocument();
-    expect(screen.getAllByRole("article")).toHaveLength(14);
+    expect(screen.getAllByRole("article")).toHaveLength(16);
     projects.forEach((project) => expect(screen.getByRole("heading", { name: project.title })).toBeInTheDocument());
     expect(screen.getByRole("link", { name: /Download Portfolio PDF/ })).toHaveAttribute("download", "Minh_Ouddom_Panha_Portfolio.pdf");
+  });
+
+  it("shows the joined programs in the requested order with their images and descriptions", () => {
+    render(<App />);
+    const programs = screen.getByRole("heading", { name: "Programs Joined" }).closest("section");
+    const cards = within(programs).getAllByRole("article");
+
+    expect(cards).toHaveLength(2);
+    expect(within(cards[0]).getByRole("heading", { name: "Entrepreneurship Mentor Development (EMD) Program" })).toBeInTheDocument();
+    expect(within(cards[0]).getByText("Participated in mentoring sessions on entrepreneurship, business development, and strategic planning.")).toBeInTheDocument();
+    expect(within(cards[0]).getByRole("img")).toHaveAttribute("src", assets.programsJoined[0].image);
+    expect(within(cards[1]).getByRole("heading", { name: "Diplomacy Club of AUPP" })).toBeInTheDocument();
+    expect(within(cards[1]).getByText("Joined the club to explore diplomacy and international relations.")).toBeInTheDocument();
+    expect(within(cards[1]).getByRole("img")).toHaveAttribute("src", assets.programsJoined[1].image);
+    expect(document.getElementById("programs-joined").compareDocumentPosition(document.getElementById("contact")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("keeps navigation destinations aligned with the page sections", () => {

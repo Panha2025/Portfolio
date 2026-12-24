@@ -13,6 +13,22 @@ export const assets = {
   ],
   competition: image("competition.webp"),
   internship: image("internship-dgc.webp"),
+  programsJoined: [
+    {
+      title: "Entrepreneurship Mentor Development (EMD) Program",
+      description: "Participated in mentoring sessions on entrepreneurship, business development, and strategic planning.",
+      image: image("emd-program.webp"),
+      alt: "Participants at the Entrepreneurship Mentor Development Program gathered for a group photo",
+      position: "center 55%",
+    },
+    {
+      title: "Diplomacy Club of AUPP",
+      description: "Joined the club to explore diplomacy and international relations.",
+      image: image("diplomacy-club-aupp.webp"),
+      alt: "Members of the Diplomacy Club of AUPP posing with the ASEAN emblem behind them",
+      position: "center 48%",
+    },
+  ],
   skillIcons: {
     vite: image("vite.svg"),
     viteDark: image("vite-dark.svg"),
